@@ -1,0 +1,142 @@
+@import "tailwindcss";
+
+/*
+ * Visual language: warm "paper" surfaces, ink outlines, monospace type and a
+ * leaf-green accent for navigation and progress. Quantum data keeps its own
+ * indigo/orange palette so amplitudes read clearly against the paper.
+ */
+@theme {
+  --font-sans: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+
+  --color-sand: #f3ece1;
+  --color-paper: #faf6ef;
+  --color-line: #e2d8c6;
+  --color-ink: #2b2620;
+  --color-leaf-50: #f1f8e6;
+  --color-leaf-100: #e3f1cf;
+  --color-leaf-200: #cfe8a9;
+  --color-leaf-400: #8fc35c;
+  --color-leaf-600: #4f8a2b;
+  --color-leaf-800: #2f5a17;
+}
+
+:root {
+  color-scheme: light;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  @apply bg-sand text-ink antialiased;
+  font-size: 15px;
+}
+
+/* Visible keyboard focus for every interactive element. */
+:focus-visible {
+  outline: 2.5px solid var(--color-leaf-600);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+.ket {
+  font-family: var(--font-mono);
+}
+
+input[type='range'] {
+  accent-color: var(--color-leaf-600);
+}
+
+/* Paper card: the main surface. */
+.paper {
+  background: var(--color-paper);
+  border: 1px solid var(--color-line);
+  border-radius: 1rem;
+}
+
+/* Ink chip / button: dark outline with a small solid shadow, as on hand-drawn diagrams. */
+.ink-btn {
+  border: 1.5px solid var(--color-ink);
+  border-radius: 0.6rem;
+  background: #fffdf8;
+  box-shadow: 0 2px 0 var(--color-ink);
+  transition: transform 0.08s ease, box-shadow 0.08s ease, background 0.15s;
+}
+.ink-btn:hover:not(:disabled) {
+  background: #fff;
+}
+.ink-btn:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: 0 0 0 var(--color-ink);
+}
+.ink-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+.leaf-btn {
+  background: var(--color-leaf-200);
+  border-color: var(--color-leaf-800);
+  color: var(--color-leaf-800);
+  box-shadow: 0 2px 0 var(--color-leaf-800);
+}
+.leaf-btn:hover:not(:disabled) {
+  background: #c3e196;
+}
+
+/* Small outlined pill. */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  border: 1.5px solid var(--color-ink);
+  border-radius: 999px;
+  padding: 0.05rem 0.6rem;
+  font-size: 11px;
+  font-weight: 600;
+  background: #fffdf8;
+}
+
+/* Section label: tiny uppercase mono. */
+.label {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #7a6f60;
+}
+
+/* Isometric grid backdrop for the lesson stage. */
+.iso-grid {
+  background-color: #f7f1e6;
+  background-image:
+    repeating-linear-gradient(30deg, rgba(120, 100, 70, 0.08) 0 1px, transparent 1px 28px),
+    repeating-linear-gradient(150deg, rgba(120, 100, 70, 0.08) 0 1px, transparent 1px 28px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Screen change inside a lesson: fade and slide in. */
+@keyframes screen-in {
+  from {
+    opacity: 0;
+    transform: translateX(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.screen-in {
+  animation: screen-in 0.28s ease-out;
+}
