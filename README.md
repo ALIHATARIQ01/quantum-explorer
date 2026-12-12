@@ -85,19 +85,6 @@ npm run build      # type-checks (tsc -b) and builds to dist/
 npm run preview    # serve the production build locally
 ```
 
-## Deploy to Vercel
-
-1. Push this folder to a GitHub, GitLab or Bitbucket repository.
-2. Sign in at [vercel.com](https://vercel.com) and click **Add New… → Project**.
-3. Import the repository. Vercel detects **Vite** automatically.
-4. Check the settings: Build Command `npm run build`, Output Directory `dist`, Install Command `npm install`. No environment variables are needed.
-5. Click **Deploy**. After about a minute you get a URL such as `https://quantum-explorer.vercel.app`.
-6. Every push to the main branch redeploys; pull requests get preview URLs.
-
-Alternatively, from the command line: `npm i -g vercel`, then run `vercel` (preview) and `vercel --prod` (production) in this folder.
-
-Because routing uses the URL hash, no rewrite rules are required.
-
 ## Limitations
 
 - **Ideal simulator.** The state-vector engine is noiseless; noise is modelled only in lesson 8.
